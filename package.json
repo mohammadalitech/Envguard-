@@ -1,0 +1,11 @@
+{
+  "name": "envguard-cli",
+  "version": "1.0.0",
+  "description": "A dependency-free CLI that validates environment configuration without revealing secret values.",
+  "type": "module",
+  "bin": { "envguard": "./bin/envguard.js" },
+  "scripts": { "test": "node --test", "check": "node --check bin/envguard.js && node --test" },
+  "engines": { "node": ">=20" },
+  "keywords": ["dotenv", "environment", "configuration", "cli", "developer-tools", "security"],
+  "license": "MIT"
+}
