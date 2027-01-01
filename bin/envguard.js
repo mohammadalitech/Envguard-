@@ -2,6 +2,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 
 export function parseEnv(source) {
   const values = new Map();
@@ -77,8 +78,19 @@ export function run(directory = process.cwd()) {
   return failed ? 1 : 0;
 }
 
-if (import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("EnvGuard - check your project's .env configuration");
+    console.log("");
+    console.log("Usage:");
+    console.log("  envguard");
+    console.log("  envguard --dir <project-directory>");
+    console.log("");
+    console.log("Checks missing variables, duplicate keys, placeholder values,");
+    console.log("and whether .env is tracked by Git. Secret values are not printed.");
+    process.exit(0);
+  }
   const dirIndex = args.indexOf("--dir");
   const directory = dirIndex >= 0 ? args[dirIndex + 1] : process.cwd();
   if (args.length && (dirIndex < 0 || !directory || args.length !== 2)) {
